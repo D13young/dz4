@@ -234,7 +234,11 @@
                 <td>{{ $author->father_name }}</td>
                 <td>{{ \Carbon\Carbon::parse($author->birth_date)->format('d.m.Y') }}</td>
                 <td class="biography" title="{{ $author->biography }}">
-                    {{ $author->book->company->city->name }}
+                    @if($author->books->count() > 0)
+                        {{ $author->books->first()->company->city->name }} ({{ $author->books->count() }} кн.)
+                    @else
+                        Нет книг
+                    @endif
                 </td>
                 <td class="gender">{{ $author->gender }}</td>
                 <td>

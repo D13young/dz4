@@ -33,20 +33,20 @@ class AuthorController extends Controller
             'authors.father_name',
             'authors.birth_date',
             'authors.active',
-        ])->with(['book' => function ($query) {
+        ])->with(['books' => function ($query) {
             $query->select([
                 'books.id',
                 'books.name',
                 'books.author_id',
                 'books.company_id',
             ]);
-        } , 'book.company' => function ($query) {
+        } , 'books.company' => function ($query) {
             $query->select([
                 'companies.id',
                 'companies.name',
                 'companies.city_id',
             ]);
-        },'book.company.city' => function ($query) {
+        },'books.company.city' => function ($query) {
             $query->select([
                 'cities.id',
                 'cities.name',

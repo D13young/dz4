@@ -36,8 +36,8 @@ class Author extends Model
         'created_at' => 'datetime',
     ];
 
-    public function book(): HasOne
+    public function books(): HasMany
     {
-        return $this->hasOne(Book::class);
+        return $this->hasMany(Book::class);
     }
 }
